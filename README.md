@@ -59,6 +59,8 @@ SDK 会主动调用以下 Admin 接口：
 
 ### Admin API Client
 
+有时会在业务工程内部进行简易的 job 操作，比如启动、停止等，于是便有了此模块。但是对于创建、编辑等复杂操作，建议还是使用xxl-job-admin的UI操作。
+
 `adminclient` 实现以下常见操作：
 
 - 服务账号登录、退出和 Cookie 会话恢复。
