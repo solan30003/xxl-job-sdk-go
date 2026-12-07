@@ -27,6 +27,13 @@ go.work.sum
 # env file
 .env
 
+# Local executor configuration containing access tokens
+config.local.json
+*.local.json
+
 # Editor/IDE
 # .idea/
 # .vscode/
+
+AGENTS.md
+doc

@@ -1,0 +1,20 @@
+{
+  "listenAddress": ":10010",
+  "mountPath": "/xxl-job",
+  "executor": {
+    "adminURLs": [
+      "http://127.0.0.1:8080/xxl-job-admin"
+    ],
+    "executorURL": "http://127.0.0.1:10010/xxl-job",
+    "registryKey": "golang-example",
+    "accessToken": "replace-with-the-same-token-as-xxl-job-admin",
+    "allowUnauthenticated": false,
+    "registryInterval": 20000000000,
+    "httpTimeout": 10000000000,
+    "callbackAttempts": 3,
+    "callbackRetryDelay": 500000000,
+    "serialQueueCapacity": 64,
+    "maxRequestBodySize": 1048576,
+    "shutdownTimeout": 30000000000
+  }
+}

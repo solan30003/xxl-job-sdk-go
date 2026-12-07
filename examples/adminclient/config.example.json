@@ -1,0 +1,12 @@
+{
+  "baseURL": "https://xxl-job-admin.example.com/xxl-job-admin",
+  "username": "service-account",
+  "password": "replace-with-secret",
+  "httpTimeout": "10s",
+  "rememberLogin": false,
+  "location": "Asia/Shanghai",
+  "maxPageSize": 100,
+  "maxGetJobScan": 10000,
+  "maxResponseBodySize": 4194304,
+  "jobGroupID": 12
+}
