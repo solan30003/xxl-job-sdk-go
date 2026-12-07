@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/solan30003/xxl-job-exec/executor"
+	"github.com/solan30003/xxl-job-sdk-go/executor"
 )
 
 // applicationConfig 是示例宿主应用自己的配置，不属于 SDK 的配置发现逻辑。

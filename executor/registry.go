@@ -5,7 +5,7 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/solan30003/xxl-job-exec/protocol"
+	"github.com/solan30003/xxl-job-sdk-go/protocol"
 )
 
 func (e *Executor) registryParam() protocol.RegistryParam {

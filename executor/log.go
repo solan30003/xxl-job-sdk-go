@@ -1,6 +1,6 @@
 package executor
 
-import "github.com/solan30003/xxl-job-exec/protocol"
+import "github.com/solan30003/xxl-job-sdk-go/protocol"
 
 // LogHandler 负责向 Admin 返回某个 LogID 的日志分页。
 //

@@ -5,7 +5,7 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/solan30003/xxl-job-exec/protocol"
+	"github.com/solan30003/xxl-job-sdk-go/protocol"
 )
 
 // publishTaskResult 释放运行记录、启动下一项串行任务并回调 Admin。

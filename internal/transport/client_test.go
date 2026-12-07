@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/solan30003/xxl-job-exec/protocol"
+	"github.com/solan30003/xxl-job-sdk-go/protocol"
 )
 
 type panicDoer struct{}

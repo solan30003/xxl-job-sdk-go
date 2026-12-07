@@ -10,7 +10,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/solan30003/xxl-job-exec/protocol"
+	"github.com/solan30003/xxl-job-sdk-go/protocol"
 )
 
 const maxResponseBodyBytes = 4 << 20

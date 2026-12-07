@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/solan30003/xxl-job-exec/protocol"
+	"github.com/solan30003/xxl-job-sdk-go/protocol"
 )
 
 // Login 显式登录 Admin。

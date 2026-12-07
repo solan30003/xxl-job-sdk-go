@@ -6,7 +6,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/solan30003/xxl-job-exec/adminclient"
+	"github.com/solan30003/xxl-job-sdk-go/adminclient"
 )
 
 type applicationConfig struct {

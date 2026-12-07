@@ -13,7 +13,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/solan30003/xxl-job-exec/executor"
+	"github.com/solan30003/xxl-job-sdk-go/executor"
 )
 
 func main() {

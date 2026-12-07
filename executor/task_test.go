@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/solan30003/xxl-job-exec/protocol"
+	"github.com/solan30003/xxl-job-sdk-go/protocol"
 )
 
 func TestTaskBindParams(t *testing.T) {

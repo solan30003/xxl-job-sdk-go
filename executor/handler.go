@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/solan30003/xxl-job-exec/protocol"
+	"github.com/solan30003/xxl-job-sdk-go/protocol"
 )
 
 const maxExecutorTimeoutSeconds = int64((1<<63 - 1) / int64(time.Second))

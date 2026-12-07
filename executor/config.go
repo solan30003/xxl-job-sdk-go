@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/solan30003/xxl-job-exec/internal/transport"
+	"github.com/solan30003/xxl-job-sdk-go/internal/transport"
 )
 
 const (

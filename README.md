@@ -1,11 +1,8 @@
-# xxl-job-exec
+# xxl-job-sdk-go
 
 面向 XXL-JOB 3.1.1 的非官方 Go SDK，包含 Executor 和 Admin API Client。
 
-本项目来源于 [it512/xxl-job-exec](https://github.com/it512/xxl-job-exec) 的
-社区 fork，并参考了
-[xxl-job-executor-go](https://github.com/xxl-job/xxl-job-executor-go)。
-它不是 XXL-JOB 官方 Go SDK。
+本项目来源于 [it512/xxl-job-exec](https://github.com/it512/xxl-job-exec) 的社区 fork，并参考了[xxl-job-executor-go](https://github.com/xxl-job/xxl-job-executor-go)。它不是 XXL-JOB 官方 Go SDK。
 
 ## 配置职责边界
 
@@ -27,14 +24,9 @@ SDK 包内部不会：
 - 自动搜索当前目录、用户目录或 Module Cache。
 - 自动读取 Nacos、Apollo、Vault 或 Kubernetes ConfigMap。
 
-README 中出现的环境变量和 JSON 文件读取逻辑，全部位于 `examples/` 示例业务
-程序。业务工程可以使用任意配置框架，最终只需要向 SDK 传入
-`executor.Config` 或 `adminclient.Config`。
+README 中出现的环境变量和 JSON 文件读取逻辑，全部位于 `examples/` 示例业务程序。业务工程可以使用任意配置框架，最终只需要向 SDK 传入`executor.Config` 或 `adminclient.Config`。
 
-实际业务工程通常已经使用 `application.yml`、`application.yaml` 或其他 YAML
-配置文件，可以继续使用项目现有的 YAML 解析器和配置管理方式，再把读取结果
-映射为 SDK 的 `Config` 对象。本仓库使用 JSON 只是为了保持示例零第三方依赖，
-不代表 SDK 只支持 JSON，也不要求业务工程新增 JSON 配置。
+实际业务工程通常已经使用 `application.yml`、`application.yaml` 或其他 YAML配置文件，可以继续使用项目现有的 YAML 解析器和配置管理方式，再把读取结果映射为 SDK 的 `Config` 对象。本仓库使用 JSON 只是为了保持示例零第三方依赖，不代表 SDK 只支持 JSON，也不要求业务工程新增 JSON 配置。
 
 ## 0. 协议范围
 
@@ -55,8 +47,7 @@ SDK 提供并鉴权以下入站 HTTP 接口：
 - `POST /beat`：Executor 心跳检测。
 - `POST /idleBeat`：查询指定 JobID 是否空闲。
 
-上表中的路径是 SDK 内部相对路径。例如调用 `Handle("/xxl-job")` 后，Admin
-实际访问的是 `/xxl-job/run`、`/xxl-job/kill` 等完整路径。
+上表中的路径是 SDK 内部相对路径。例如调用 `Handle("/xxl-job")` 后，Admin实际访问的是 `/xxl-job/run`、`/xxl-job/kill` 等完整路径。
 
 ### Executor 调 Admin
 
@@ -78,50 +69,47 @@ SDK 会主动调用以下 Admin 接口：
 - 查询调度日志和 Executor 日志。
 - 查询最新运行日志并终止正在运行的执行。
 
-不实现执行器分组、用户、Dashboard、日志清理和 GLUE 编辑器管理。执行器分组
-继续由 XXL-JOB「执行器管理」页面维护，SDK 只接收外部配置的 `jobGroupID`。
+不实现执行器分组、用户、Dashboard、日志清理和 GLUE 编辑器管理。执行器分组继续由 XXL-JOB「执行器管理」页面维护，SDK 只接收外部配置的 `jobGroupID`。
 
 Admin 的普通用户登录 Session/Cookie 与 Executor 使用的
 `XXL-JOB-ACCESS-TOKEN` 也不是同一种认证机制。
 
 ## 1. 版本支持
 
-| 项目 | 支持范围 | 说明 |
-| --- | --- | --- |
-| Go | 1.25.1 及以上 | 最低版本由 `go.mod` 约束 |
-| XXL-JOB | 3.1.1 | 当前按 3.1.1 Executor 协议实现 |
-| XXL-JOB 2.x | 不支持 | 不承诺协议兼容 |
-| Admin API Client | 已实现 | 管理 Job 和 JobLog，不管理 Executor Group |
+| 项目             | 支持范围      | 说明                                      |
+| ---------------- | ------------- | ----------------------------------------- |
+| Go               | 1.25.1 及以上 | 最低版本由 `go.mod` 约束                |
+| XXL-JOB          | 3.1.1         | 当前按 3.1.1 Executor 协议实现            |
+| XXL-JOB 2.x      | 不支持        | 不承诺协议兼容                            |
+| Admin API Client | 已实现        | 管理 Job 和 JobLog，不管理 Executor Group |
 
 核心 SDK 只依赖 Go 标准库。使用默认 HTTP Client 时不需要 CGO。
 
 ## 2. 安装 SDK
 
 ```powershell
-go get github.com/solan30003/xxl-job-exec@latest
+go get github.com/solan30003/xxl-job-sdk-go@latest
 ```
 
 发布版本后建议锁定明确版本：
 
 ```powershell
-go get github.com/solan30003/xxl-job-exec@v0.1.0
+go get github.com/solan30003/xxl-job-sdk-go@v0.1.0
 ```
 
 在代码中导入：
 
 ```go
 import (
-    "github.com/solan30003/xxl-job-exec/adminclient"
-    "github.com/solan30003/xxl-job-exec/executor"
-    "github.com/solan30003/xxl-job-exec/protocol"
+    "github.com/solan30003/xxl-job-sdk-go/adminclient"
+    "github.com/solan30003/xxl-job-sdk-go/executor"
+    "github.com/solan30003/xxl-job-sdk-go/protocol"
 )
 ```
 
-如果项目被推送到其他 GitHub 用户或仓库名下，需要同步修改 `go.mod` 的
-`module` 和所有 import 路径。
+如果项目被推送到其他 GitHub 用户或仓库名下，需要同步修改 `go.mod` 的`module` 和所有 import 路径。
 
-本 README 后续的 JSON 配置示例主要用于完整展示字段和零依赖运行示例。实际
-业务工程一般沿用已有 YAML 配置，例如：
+本 README 后续的 JSON 配置示例主要用于完整展示字段和零依赖运行示例。实际业务工程一般沿用已有 YAML 配置，例如：
 
 ```yaml
 xxl_job:
@@ -145,8 +133,7 @@ xxl_job_admin:
 
 ### 3.1 配置文件放在哪里
 
-Executor SDK 不读取配置文件，也不会从 XXL-JOB Admin 读取 Token。配置文件
-属于业务工程，应由业务工程读取后构造 `executor.Config`。
+Executor SDK 不读取配置文件，也不会从 XXL-JOB Admin 读取 Token。配置文件属于业务工程，应由业务工程读取后构造 `executor.Config`。
 
 以下内容只适用于本仓库的 `examples/basic` 示例程序：
 
@@ -180,11 +167,9 @@ $env:XXL_JOB_CONFIG_FILE = "configs/xxl-job.local.json"
 ```
 
 `XXL_JOB_CONFIG_FILE` 是 `examples/basic` 自己定义的环境变量，不是
-`executor` SDK 的配置。调用 `executor.New(executor.Config{...})` 时，SDK 不会
-读取这个变量。
+`executor` SDK 的配置。调用 `executor.New(executor.Config{...})` 时，SDK 不会读取这个变量。
 
-不要依赖 Go Module Cache 中 SDK 目录下的文件。模块缓存通常是只读的，并且
-不会随业务二进制一起部署。
+不要依赖 Go Module Cache 中 SDK 目录下的文件。模块缓存通常是只读的，并且不会随业务二进制一起部署。
 
 生产环境推荐使用以下方式之一：
 
@@ -217,27 +202,25 @@ $env:XXL_JOB_CONFIG_FILE = "configs/xxl-job.local.json"
 
 ### 3.3 配置项
 
-| 字段 | 必填 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `adminURLs` | 是 | 无 | Admin 集群地址列表，允许多个地址 |
-| `executorURL` | 是 | 无 | Admin 可访问的 Executor 基础 URL |
-| `registryKey` | 是 | 无 | 执行器分组名称 |
-| `accessToken` | 条件必填 | 无 | 与 Admin 的 `xxl.job.accessToken` 一致 |
-| `allowUnauthenticated` | 否 | `false` | 仅显式允许空 Token 时设为 `true` |
-| `registryInterval` | 否 | `20s` | 注册心跳间隔 |
-| `httpTimeout` | 否 | `10s` | 单次 Admin 请求超时 |
-| `callbackAttempts` | 否 | `3` | Callback 最大尝试次数 |
-| `callbackRetryDelay` | 否 | `500ms` | Callback 重试间隔 |
-| `serialQueueCapacity` | 否 | `64` | 单 JobID 串行队列容量 |
-| `maxRequestBodySize` | 否 | `1 MiB` | 入站请求体最大字节数 |
-| `shutdownTimeout` | 否 | `30s` | `Stop` 无截止时间时的兜底超时 |
+| 字段                     | 必填     | 默认值    | 说明                                     |
+| ------------------------ | -------- | --------- | ---------------------------------------- |
+| `adminURLs`            | 是       | 无        | Admin 集群地址列表，允许多个地址         |
+| `executorURL`          | 是       | 无        | Admin 可访问的 Executor 基础 URL         |
+| `registryKey`          | 是       | 无        | 执行器分组名称                           |
+| `accessToken`          | 条件必填 | 无        | 与 Admin 的 `xxl.job.accessToken` 一致 |
+| `allowUnauthenticated` | 否       | `false` | 仅显式允许空 Token 时设为 `true`       |
+| `registryInterval`     | 否       | `20s`   | 注册心跳间隔                             |
+| `httpTimeout`          | 否       | `10s`   | 单次 Admin 请求超时                      |
+| `callbackAttempts`     | 否       | `3`     | Callback 最大尝试次数                    |
+| `callbackRetryDelay`   | 否       | `500ms` | Callback 重试间隔                        |
+| `serialQueueCapacity`  | 否       | `64`    | 单 JobID 串行队列容量                    |
+| `maxRequestBodySize`   | 否       | `1 MiB` | 入站请求体最大字节数                     |
+| `shutdownTimeout`      | 否       | `30s`   | `Stop` 无截止时间时的兜底超时          |
 
 `accessToken` 默认必填。只有
-`allowUnauthenticated=true` 且 `accessToken` 为空时才允许无认证模式，生产
-环境不应开启。
+`allowUnauthenticated=true` 且 `accessToken` 为空时才允许无认证模式，生产环境不应开启。
 
-使用标准库 `encoding/json` 解析到 `executor.Config` 时，`time.Duration`
-字段按纳秒整数解析。通常建议省略可选时长字段，使用 SDK 默认值。
+使用标准库 `encoding/json` 解析到 `executor.Config` 时，`time.Duration`字段按纳秒整数解析。通常建议省略可选时长字段，使用 SDK 默认值。
 
 ## 4. 使用示例
 
@@ -251,7 +234,7 @@ import (
     "fmt"
     "os"
 
-    "github.com/solan30003/xxl-job-exec/executor"
+    "github.com/solan30003/xxl-job-sdk-go/executor"
 )
 
 func loadConfig() (executor.Config, error) {
@@ -294,7 +277,7 @@ import (
     "syscall"
     "time"
 
-    "github.com/solan30003/xxl-job-exec/executor"
+    "github.com/solan30003/xxl-job-sdk-go/executor"
 )
 
 func main() {
@@ -419,8 +402,7 @@ if err := task.BindParams(&param); err != nil {
 
 ## 5. Admin API Client
 
-Admin Client 使用专用 Admin 服务账号登录，不使用 Executor 的
-`XXL-JOB-ACCESS-TOKEN`。
+Admin Client 使用专用 Admin 服务账号登录，不使用 Executor 的`XXL-JOB-ACCESS-TOKEN`。
 
 ### 5.1 Admin Client 配置
 
@@ -599,8 +581,7 @@ if err := client.CancelRunningJob(ctx, adminclient.CancelRunningJobRequest{
 - 密码、Cookie 不会写入日志。
 - Admin Client 不提供 `/jobgroup/*` 操作。
 
-生产环境建议使用角色 `0` 专用服务账号，并在 Admin 中配置允许的执行器分组
-权限。执行器分组由运维人员在 XXL-JOB UI 中维护，业务配置只保存 `jobGroupID`。
+生产环境建议使用角色 `0` 专用服务账号，并在 Admin 中配置允许的执行器分组权限。执行器分组由运维人员在 XXL-JOB UI 中维护，业务配置只保存 `jobGroupID`。
 
 ## 上线检查
 

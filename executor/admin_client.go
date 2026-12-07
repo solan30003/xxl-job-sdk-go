@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/solan30003/xxl-job-exec/protocol"
+	"github.com/solan30003/xxl-job-sdk-go/protocol"
 )
 
 // postAdmin 统一限制单次 Admin 请求的最长耗时。

@@ -3,7 +3,7 @@ package executor
 import (
 	"testing"
 
-	"github.com/solan30003/xxl-job-exec/protocol"
+	"github.com/solan30003/xxl-job-sdk-go/protocol"
 )
 
 func TestRunTableDiscardLater(t *testing.T) {
