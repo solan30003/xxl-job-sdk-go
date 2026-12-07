@@ -94,7 +94,7 @@ go get github.com/solan30003/xxl-job-sdk-go@latest
 发布版本后建议锁定明确版本：
 
 ```powershell
-go get github.com/solan30003/xxl-job-sdk-go@v0.1.0
+go get github.com/solan30003/xxl-job-sdk-go@v1.0.0
 ```
 
 在代码中导入：

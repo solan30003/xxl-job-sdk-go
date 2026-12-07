@@ -52,6 +52,8 @@ type Executor struct {
 
 	registryCtx    context.Context
 	registryCancel context.CancelFunc
+	registryOnline atomic.Bool
+	registryFailed atomic.Bool
 	taskCtx        context.Context
 	taskCancel     context.CancelFunc
 
