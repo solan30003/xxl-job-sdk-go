@@ -59,7 +59,7 @@ SDK 会主动调用以下 Admin 接口：
 
 ### Admin API Client
 
-有时会在业务工程内部进行简易的 job 操作，比如启动、停止等，于是便有了此模块。但是对于创建、编辑等复杂操作，建议还是使用xxl-job-admin的UI操作。
+有时会在业务工程内部进行简易的 job 操作，比如启动、停止等，于是便有了此模块。但是对于创建、编辑等复杂操作，建议还是使用XXL-JOB管理页面操作。
 
 `adminclient` 实现以下常见操作：
 
@@ -73,8 +73,7 @@ SDK 会主动调用以下 Admin 接口：
 
 不实现执行器分组、用户、Dashboard、日志清理和 GLUE 编辑器管理。执行器分组继续由 XXL-JOB「执行器管理」页面维护，SDK 只接收外部配置的 `jobGroupID`。
 
-Admin 的普通用户登录 Session/Cookie 与 Executor 使用的
-`XXL-JOB-ACCESS-TOKEN` 也不是同一种认证机制。
+Admin 的普通用户登录 Session/Cookie 与 Executor 使用的`XXL-JOB-ACCESS-TOKEN` 也不是同一种认证机制。
 
 ## 1. 版本支持
 
@@ -91,11 +90,6 @@ Admin 的普通用户登录 Session/Cookie 与 Executor 使用的
 
 ```powershell
 go get github.com/solan30003/xxl-job-sdk-go@latest
-```
-
-发布版本后建议锁定明确版本：
-
-```powershell
 go get github.com/solan30003/xxl-job-sdk-go@v1.0.0
 ```
 
@@ -108,8 +102,6 @@ import (
     "github.com/solan30003/xxl-job-sdk-go/protocol"
 )
 ```
-
-如果项目被推送到其他 GitHub 用户或仓库名下，需要同步修改 `go.mod` 的`module` 和所有 import 路径。
 
 本 README 后续的 JSON 配置示例主要用于完整展示字段和零依赖运行示例。实际业务工程一般沿用已有 YAML 配置，例如：
 
